@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeless Metal™ – Lead-Free Jewellery, Art & Metal Creations</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Google Fonts - Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F5E6D3;
+            --gold-dark: #B8941F;
+            --ivory: #FFFEF7;
+            --charcoal: #2C2C2C;
+            --bronze: #CD7F32;
+            --emerald: #2D5F4C;
+            --copper: #B87333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Hero Background Animation */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .floating-ornament {
+            position: absolute;
+            opacity: 0.08;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(5deg); }
+            50% { transform: translate(-20px, 20px) rotate(-3deg); }
+            75% { transform: translate(40px, 10px) rotate(7deg); }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            animation: sparkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* Gradient Mesh Background */
+        .gradient-mesh {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(184, 147, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(205, 127, 50, 0.08) 0%, transparent 50%);
+        }
+        
+        /* Premium Button */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: white;
+            padding: 18px 48px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-dark), var(--copper));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.25);
+        }
+        
+        /* Image Overlay Effect */
+        .image-overlay {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .image-overlay:hover::after {
+            opacity: 1;
+        }
+        
+        /* Premium Image Border */
+        .premium-border {
+            position: relative;
+        }
+        
+        .premium-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--copper), var(--gold-dark));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .premium-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Swiper Customization */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--gold-primary);
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 20px;
+        }
+        
+        .swiper-pagination-bullet {
+            background: var(--gold-primary);
+            opacity: 0.3;
+        }
+        
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: var(--gold-primary);
+        }
+        
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 254, 247, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        /* Timeline */
+        .timeline-step {
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -40px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold-primary), transparent);
+        }
+        
+        .timeline-step:last-child::before {
+            display: none;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Accordion */
+        .accordion-item {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .accordion-button {
+            width: 100%;
+            text-align: left;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--charcoal);
+            transition: color 0.3s;
+        }
+        
+        .accordion-button:hover {
+            color: var(--gold-primary);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .accordion-content.active {
+            max-height: 500px;
+            padding-bottom: 24px;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        
+        .accordion-icon.active {
+            transform: rotate(180deg);
+        }
+        
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stagger Animation Delays */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        
+        /* Decorative Elements */
+        .decorative-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 0 auto;
+        }
+        
+        /* Star Rating */
+        .star {
+            color: var(--gold-primary);
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1920&q=80" 
+                 alt="Luxury Jewellery Background" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(255, 254, 247, 0.92) 0%, rgba(255, 254, 247, 0.85) 100%);"></div>
+        </div>
+        
+        <!-- Animated Background -->
+        <div class="hero-bg gradient-mesh">
+            <!-- Floating Ornaments -->
+            <svg class="floating-ornament" style="top: 10%; left: 15%; width: 150px;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="0.5" fill="none" class="text-gold-600"/>
+                <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-width="0.5" fill="none" class="text-gold-600"/>
+                <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="0.5" fill="none" class="text-gold-600"/>
+            </svg>
+            
+            <svg class="floating-ornament" style="top: 60%; right: 10%; width: 120px; animation-delay: -5s;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z" stroke="currentColor" stroke-width="0.5" fill="none" class="text-gold-600"/>
+            </svg>
+            
+            <svg class="floating-ornament" style="top: 30%; right: 25%; width: 100px; animation-delay: -10s;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="30" width="40" height="40" stroke="currentColor" stroke-width="0.5" fill="none" class="text-gold-600" transform="rotate(45 50 50)"/>
+                <rect x="40" y="40" width="20" height="20" stroke="currentColor" stroke-width="0.5" fill="none" class="text-gold-600" transform="rotate(45 50 50)"/>
+            </svg>
+            
+            <!-- Sparkle Particles -->
+            <div class="particle" style="top: 20%; left: 30%; animation-delay: 0s;"></div>
+            <div class="particle" style="top: 70%; left: 60%; animation-delay: 1s;"></div>
+            <div class="particle" style="top: 40%; right: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="bottom: 30%; left: 70%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="top: 80%; right: 40%; animation-delay: 0.5s;"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-gold-300 mb-8 fade-in">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor" class="text-yellow-500"/>
+                    </svg>
+                    <span class="text-sm font-medium tracking-wider" style="color: var(--gold-dark);">CERTIFIED LEAD-FREE</span>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="font-display text-6xl md:text-7xl lg:text-8xl font-bold mb-6 fade-in-up delay-100" style="color: var(--charcoal); line-height: 1.1;">
+                    Where Purity Meets<br/>
+                    <span style="color: var(--gold-primary);">Timeless Elegance</span>
+                </h1>
+                
+                <!-- Decorative Line -->
+                <div class="decorative-line my-8 fade-in-up delay-200"></div>
+                
+                <!-- Subheading -->
+                <p class="font-serif text-xl md:text-2xl mb-8 fade-in-up delay-300" style="color: var(--charcoal); opacity: 0.85;">
+                    Handcrafted lead-free jewellery, metal art & decorative statues.<br/>
+                    Safe for your skin. Beautiful for your soul.
+                </p>
+                
+                <!-- Trust Icons -->
+                <div class="flex flex-wrap justify-center gap-8 mb-12 fade-in-up delay-400">
+                    <!-- Lead-Free Icon -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-sm" style="color: var(--charcoal);">100% Lead-Free</div>
+                            <div class="text-xs opacity-70">Certified Safe</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skin-Safe Icon -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--emerald), #1e4a3a);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20.84 4.61C19.5 3.28 17.76 2.5 15.92 2.5C14.08 2.5 12.34 3.28 11 4.61L12 5.61C13.05 4.56 14.46 3.95 15.92 3.95C17.38 3.95 18.79 4.56 19.84 5.61C20.89 6.66 21.5 8.07 21.5 9.53C21.5 10.99 20.89 12.4 19.84 13.45L12 21.29L4.16 13.45C3.11 12.4 2.5 10.99 2.5 9.53C2.5 8.07 3.11 6.66 4.16 5.61C5.21 4.56 6.62 3.95 8.08 3.95C9.54 3.95 10.95 4.56 12 5.61L13 4.61C11.66 3.28 9.92 2.5 8.08 2.5C6.24 2.5 4.5 3.28 3.16 4.61C1.82 5.95 1 7.7 1 9.53C1 11.36 1.82 13.11 3.16 14.45L12 23.29L20.84 14.45C22.18 13.11 23 11.36 23 9.53C23 7.7 22.18 5.95 20.84 4.61Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-sm" style="color: var(--charcoal);">Skin-Safe</div>
+                            <div class="text-xs opacity-70">Hypoallergenic</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ethically Crafted Icon -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--copper), #9a5a28);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-sm" style="color: var(--charcoal);">Ethically Crafted</div>
+                            <div class="text-xs opacity-70">Indian Artistry</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <button class="btn-primary rounded-none fade-in-up delay-500">
+                    <span>Explore Our Collection</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 fade-in delay-600">
+            <div class="w-6 h-10 border-2 rounded-full flex justify-center" style="border-color: var(--gold-primary);">
+                <div class="w-1 h-2 rounded-full mt-2 animate-bounce" style="background: var(--gold-primary);"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- BRAND ESSENCE -->
+    <section class="relative py-32 px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=1920&q=80" 
+                 alt="Artisan Crafting" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0" style="background: rgba(44, 44, 44, 0.75);"></div>
+        </div>
+        
+        <div class="container mx-auto max-w-4xl relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full backdrop-blur-md mb-8" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 175, 55, 0.3);">
+                <span class="text-sm font-medium tracking-wider text-white">EST. 2020</span>
+            </div>
+            
+            <h2 class="font-display text-5xl md:text-6xl font-bold mb-6 text-white">
+                Every Piece Tells<br/>
+                <span style="color: var(--gold-primary);">Your Story</span>
+            </h2>
+            
+            <p class="font-serif text-xl text-white opacity-90 mb-12 leading-relaxed max-w-2xl mx-auto">
+                From our artisans' hands to your cherished moments—we craft more than jewellery. We create heirlooms that celebrate life's precious milestones with uncompromising quality and safety.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-8 text-white">
+                <div class="text-center">
+                    <div class="font-display text-4xl font-bold mb-2" style="color: var(--gold-primary);">10,000+</div>
+                    <div class="font-serif text-sm opacity-80">Happy Customers</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display text-4xl font-bold mb-2" style="color: var(--gold-primary);">500+</div>
+                    <div class="font-serif text-sm opacity-80">Unique Designs</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display text-4xl font-bold mb-2" style="color: var(--gold-primary);">100%</div>
+                    <div class="font-serif text-sm opacity-80">Lead-Free Guarantee</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ABOUT & BRAND STORY -->
+    <section class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Left: Text Content -->
+                <div>
+                    <div class="inline-block px-4 py-1 rounded-full mb-6" style="background: rgba(212, 175, 55, 0.1); color: var(--gold-dark);">
+                        <span class="text-sm font-medium tracking-wider">OUR STORY</span>
+                    </div>
+                    
+                    <h2 class="font-display text-5xl font-bold mb-6" style="color: var(--charcoal);">
+                        Crafted with Care,<br/>
+                        <span style="color: var(--gold-primary);">Worn with Pride</span>
+                    </h2>
+                    
+                    <div class="w-20 h-1 mb-8" style="background: linear-gradient(90deg, var(--gold-primary), transparent);"></div>
+                    
+                    <p class="text-lg mb-6 font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                        At <strong>Timeless Metal™</strong>, we believe beauty should never come at the cost of your health. Our journey began with a simple vision: to create exquisite jewellery and metal art that celebrates Indian craftsmanship while ensuring absolute safety.
+                    </p>
+                    
+                    <p class="text-lg mb-6 font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                        Every piece is meticulously handcrafted using <strong>100% lead-free metals</strong>, making them safe for sensitive skin and perfect for everyday wear. From traditional designs to contemporary creations, our collection bridges heritage and modernity.
+                    </p>
+                    
+                    <p class="text-lg font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                        We're not just selling jewellery—we're preserving an art form, supporting local artisans, and giving you peace of mind with every purchase.
+                    </p>
+                </div>
+                
+                <!-- Right: Premium Image Gallery -->
+                <div class="relative">
+                    <!-- Main Image -->
+                    <div class="aspect-square rounded-lg overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80" 
+                             alt="Artisan crafting jewellery" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute top-6 right-6 px-4 py-2 rounded-full backdrop-blur-md" style="background: rgba(255, 255, 255, 0.95); box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                        <span class="text-xs font-semibold tracking-wider" style="color: var(--gold-dark);">HANDCRAFTED</span>
+                    </div>
+                    
+                    <!-- Small Accent Image -->
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-lg overflow-hidden shadow-xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&q=80" 
+                             alt="Metal crafting detail" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 rounded-lg" style="background: linear-gradient(135deg, var(--copper), var(--bronze)); opacity: 0.3; z-index: -1;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- WHAT WE OFFER -->
+    <section class="py-24 px-6" style="background: var(--ivory);">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    What We <span style="color: var(--gold-primary);">Create</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+                <p class="text-lg font-serif max-w-2xl mx-auto" style="color: var(--charcoal); opacity: 0.8;">
+                    From delicate everyday pieces to statement art—each creation tells a story
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Jewellery -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" 
+                             alt="Fine Jewellery Collection" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="font-display text-2xl font-semibold mb-3" style="color: var(--charcoal);">Fine Jewellery</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Earrings, rings, necklaces, bracelets & bangles crafted with precision and love
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Metal Art -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80" 
+                             alt="Metal Art Sculptures" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="font-display text-2xl font-semibold mb-3" style="color: var(--charcoal);">Metal Art</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Decorative wall art and sculptural pieces that transform spaces
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Statues -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600&q=80" 
+                             alt="Decorative Metal Statues" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="font-display text-2xl font-semibold mb-3" style="color: var(--charcoal);">Decorative Statues</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Statement pieces and spiritual icons crafted with reverence and detail
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PRODUCT CATEGORIES SWIPER -->
+    <section class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Explore Our <span style="color: var(--gold-primary);">Collections</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+            </div>
+            
+            <!-- Swiper -->
+            <div class="swiper categorySwiper relative">
+                <div class="swiper-wrapper pb-12">
+                    <!-- Slide 1: Earrings -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg overflow-hidden shadow-xl">
+                            <div class="aspect-square overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" 
+                                     alt="Luxury Earrings Collection" 
+                                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                            </div>
+                            <div class="p-6 text-center bg-white">
+                                <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Earrings</h3>
+                                <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Studs, hoops & chandeliers</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2: Rings -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg overflow-hidden shadow-xl">
+                            <div class="aspect-square overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80" 
+                                     alt="Elegant Rings Collection" 
+                                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                            </div>
+                            <div class="p-6 text-center bg-white">
+                                <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Rings</h3>
+                                <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Statement & everyday bands</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3: Bracelets -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg overflow-hidden shadow-xl">
+                            <div class="aspect-square overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" 
+                                     alt="Bracelets & Bangles" 
+                                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                            </div>
+                            <div class="p-6 text-center bg-white">
+                                <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Bracelets & Bangles</h3>
+                                <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Delicate chains & bold cuffs</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4: Necklaces -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg overflow-hidden shadow-xl">
+                            <div class="aspect-square overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" 
+                                     alt="Necklaces & Pendants" 
+                                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                            </div>
+                            <div class="p-6 text-center bg-white">
+                                <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Necklaces & Pendants</h3>
+                                <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Layering chains & statement pieces</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5: Statues -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg overflow-hidden shadow-xl">
+                            <div class="aspect-square overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600&q=80" 
+                                     alt="Metal Art & Statues" 
+                                     class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                            </div>
+                            <div class="p-6 text-center bg-white">
+                                <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Statues & Metal Art</h3>
+                                <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Spiritual icons & modern sculptures</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- LIFESTYLE SHOWCASE -->
+    <section class="py-24 px-6" style="background: var(--charcoal);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4 text-white">
+                    Luxury <span style="color: var(--gold-primary);">Redefined</span>
+                </h2>
+                <div class="decorative-line my-6" style="background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);"></div>
+                <p class="text-lg font-serif text-white opacity-80 max-w-2xl mx-auto">
+                    Experience the art of timeless elegance in every moment
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Image 1 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" 
+                         alt="Luxury Necklace" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Image 2 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=600&q=80" 
+                         alt="Elegant Rings" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Image 3 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=80" 
+                         alt="Gold Jewellery Detail" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Image 4 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&q=80" 
+                         alt="Luxury Bracelets" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Image 5 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500 md:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80" 
+                         alt="Premium Earrings" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Image 6 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80" 
+                         alt="Statement Jewellery" 
+                         class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Image 7 -->
+                <div class="aspect-square overflow-hidden rounded-lg shadow-xl hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" 
+                         alt="Handcrafted Details" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <!-- CTA -->
+            <div class="text-center mt-16">
+                <button class="btn-primary rounded-none">
+                    <span>View Full Collection</span>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PRODUCTION PROCESS -->
+    <section class="py-24 px-6" style="background: var(--ivory);">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Our <span style="color: var(--gold-primary);">Crafting Process</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+                <p class="text-lg font-serif max-w-2xl mx-auto" style="color: var(--charcoal); opacity: 0.8;">
+                    Every piece goes through meticulous stages of creation
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Step 1 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon">1</div>
+                    <div>
+                        <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Design & Conceptualization</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Our artisans sketch and refine each design, blending traditional motifs with contemporary aesthetics.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon">2</div>
+                    <div>
+                        <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Material Selection</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            We source only certified lead-free metals, ensuring safety and durability without compromising beauty.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon">3</div>
+                    <div>
+                        <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Handcrafting</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Skilled craftspeople shape, mold, and assemble each piece with precision and care, honoring age-old techniques.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon">4</div>
+                    <div>
+                        <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Finishing & Polishing</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Each creation is polished to perfection, revealing its natural luster and ensuring a smooth, comfortable finish.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon">5</div>
+                    <div>
+                        <h3 class="font-display text-2xl font-semibold mb-2" style="color: var(--charcoal);">Quality Assurance</h3>
+                        <p class="font-serif text-base leading-relaxed" style="color: var(--charcoal); opacity: 0.75;">
+                            Before reaching you, every piece undergoes rigorous inspection to meet our highest standards of quality and safety.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- WHY LEAD-FREE MATTERS -->
+    <section class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Why <span style="color: var(--gold-primary);">Lead-Free</span> Matters
+                </h2>
+                <div class="decorative-line my-6"></div>
+                <p class="text-lg font-serif max-w-2xl mx-auto" style="color: var(--charcoal); opacity: 0.8;">
+                    Your health and safety are our top priorities
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Left: Dangers of Lead -->
+                <div class="p-8 rounded-lg" style="background: rgba(220, 53, 69, 0.05); border-left: 4px solid #dc3545;">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(220, 53, 69, 0.1);">
+                            <svg class="w-6 h-6" style="color: #dc3545;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold" style="color: var(--charcoal);">Dangers of Lead in Jewellery</h3>
+                    </div>
+                    <ul class="space-y-3 font-serif">
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Skin irritation and allergic reactions</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Absorption through skin over time</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Particularly harmful for children and pregnant women</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Can cause discoloration and tarnishing</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Right: Benefits of Lead-Free -->
+                <div class="p-8 rounded-lg" style="background: rgba(45, 95, 76, 0.05); border-left: 4px solid var(--emerald);">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(45, 95, 76, 0.1);">
+                            <svg class="w-6 h-6" style="color: var(--emerald);" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold" style="color: var(--charcoal);">Benefits of Lead-Free Metals</h3>
+                    </div>
+                    <ul class="space-y-3 font-serif">
+                        <li class="flex items-start gap-2">
+                            <span style="color: var(--emerald);" class="mt-1">✓</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">100% safe for sensitive skin</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span style="color: var(--emerald);" class="mt-1">✓</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Hypoallergenic and non-toxic</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span style="color: var(--emerald);" class="mt-1">✓</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Safe for children and pregnant women</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span style="color: var(--emerald);" class="mt-1">✓</span>
+                            <span style="color: var(--charcoal); opacity: 0.8;">Better durability and lasting shine</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- QUALITY & TRUST PROMISE -->
+    <section class="py-24 px-6" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), var(--ivory));">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Our <span style="color: var(--gold-primary);">Promise</span> to You
+                </h2>
+                <div class="decorative-line my-6"></div>
+            </div>
+            
+            <!-- Trust Image Banner -->
+            <div class="mb-16 rounded-lg overflow-hidden shadow-2xl">
+                <div class="relative aspect-[21/9]">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1400&q=80" 
+                         alt="Quality Craftsmanship Promise" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center" style="background: rgba(44, 44, 44, 0.4);">
+                        <div class="text-center text-white">
+                            <div class="font-display text-4xl md:text-5xl font-bold mb-4">
+                                Certified <span style="color: var(--gold-primary);">Excellence</span>
+                            </div>
+                            <p class="font-serif text-lg md:text-xl opacity-90">Every piece meets international safety standards</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Badge 1 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);">
+                        <svg class="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold mb-2" style="color: var(--charcoal);">Certified Safe</h4>
+                    <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">100% lead-free guarantee</p>
+                </div>
+                
+                <!-- Badge 2 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--emerald), #1e4a3a); box-shadow: 0 8px 20px rgba(45, 95, 76, 0.3);">
+                        <svg class="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61C19.5 3.28 17.76 2.5 15.92 2.5C14.08 2.5 12.34 3.28 11 4.61L12 5.61C13.05 4.56 14.46 3.95 15.92 3.95C17.38 3.95 18.79 4.56 19.84 5.61C20.89 6.66 21.5 8.07 21.5 9.53C21.5 10.99 20.89 12.4 19.84 13.45L12 21.29L4.16 13.45C3.11 12.4 2.5 10.99 2.5 9.53C2.5 8.07 3.11 6.66 4.16 5.61C5.21 4.56 6.62 3.95 8.08 3.95C9.54 3.95 10.95 4.56 12 5.61L13 4.61C11.66 3.28 9.92 2.5 8.08 2.5C6.24 2.5 4.5 3.28 3.16 4.61C1.82 5.95 1 7.7 1 9.53C1 11.36 1.82 13.11 3.16 14.45L12 23.29L20.84 14.45C22.18 13.11 23 11.36 23 9.53C23 7.7 22.18 5.95 20.84 4.61Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold mb-2" style="color: var(--charcoal);">Handcrafted</h4>
+                    <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Made with love & care</p>
+                </div>
+                
+                <!-- Badge 3 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--copper), var(--bronze)); box-shadow: 0 8px 20px rgba(184, 115, 51, 0.3);">
+                        <svg class="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold mb-2" style="color: var(--charcoal);">Premium Quality</h4>
+                    <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Rigorous quality checks</p>
+                </div>
+                
+                <!-- Badge 4 -->
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);">
+                        <svg class="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl font-semibold mb-2" style="color: var(--charcoal);">Timeless Design</h4>
+                    <p class="font-serif text-sm" style="color: var(--charcoal); opacity: 0.7;">Classic meets contemporary</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FEATURED PRODUCTS -->
+    <section class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Featured <span style="color: var(--gold-primary);">Masterpieces</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+                <p class="text-lg font-serif max-w-2xl mx-auto" style="color: var(--charcoal); opacity: 0.8;">
+                    Handpicked creations that embody our commitment to excellence
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Featured Product 1 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-2xl">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&q=80" 
+                             alt="Heritage Necklace Collection" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                        <h3 class="font-display text-3xl font-bold text-white mb-2">Heritage Collection</h3>
+                        <p class="font-serif text-white opacity-90">Traditional artistry meets modern elegance</p>
+                    </div>
+                </div>
+                
+                <!-- Featured Product 2 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-2xl">
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80" 
+                             alt="Contemporary Ring Collection" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                        <h3 class="font-display text-3xl font-bold text-white mb-2">Modern Minimalism</h3>
+                        <p class="font-serif text-white opacity-90">Contemporary designs for the discerning collector</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CUSTOMER REVIEWS SWIPER -->
+    <section class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    What Our Customers <span style="color: var(--gold-primary);">Say</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+            </div>
+            
+            <!-- Swiper -->
+            <div class="swiper reviewSwiper">
+                <div class="swiper-wrapper pb-12">
+                    <!-- Review 1 -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg p-8 shadow-lg">
+                            <div class="flex gap-1 mb-4">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <p class="font-serif text-lg mb-6 leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                                "I've been searching for lead-free jewellery for years! These pieces are not only safe but absolutely stunning. The craftsmanship is impeccable."
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center font-semibold text-white" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                                    P
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="color: var(--charcoal);">Priya Sharma</div>
+                                    <div class="text-sm" style="color: var(--charcoal); opacity: 0.6;">Mumbai</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 2 -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg p-8 shadow-lg">
+                            <div class="flex gap-1 mb-4">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <p class="font-serif text-lg mb-6 leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                                "As a mother, I'm very cautious about what my daughter wears. Timeless Metal gave me peace of mind. Beautiful designs, safe materials!"
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center font-semibold text-white" style="background: linear-gradient(135deg, var(--emerald), #1e4a3a);">
+                                    A
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="color: var(--charcoal);">Anjali Mehta</div>
+                                    <div class="text-sm" style="color: var(--charcoal); opacity: 0.6;">Delhi</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 3 -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg p-8 shadow-lg">
+                            <div class="flex gap-1 mb-4">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <p class="font-serif text-lg mb-6 leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                                "The statue I ordered is a masterpiece! The attention to detail and quality is outstanding. Finally found a brand I can trust completely."
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center font-semibold text-white" style="background: linear-gradient(135deg, var(--copper), var(--bronze));">
+                                    R
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="color: var(--charcoal);">Rajesh Kumar</div>
+                                    <div class="text-sm" style="color: var(--charcoal); opacity: 0.6;">Bangalore</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 4 -->
+                    <div class="swiper-slide">
+                        <div class="glass-card rounded-lg p-8 shadow-lg">
+                            <div class="flex gap-1 mb-4">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <p class="font-serif text-lg mb-6 leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                                "I have sensitive skin and most jewellery irritates me. These pieces are so comfortable! I can wear them all day without any issues."
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center font-semibold text-white" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                                    N
+                                </div>
+                                <div>
+                                    <div class="font-semibold" style="color: var(--charcoal);">Neha Patel</div>
+                                    <div class="text-sm" style="color: var(--charcoal); opacity: 0.6;">Ahmedabad</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CARE INSTRUCTIONS -->
+    <section class="py-24 px-6" style="background: var(--ivory);">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Caring for Your <span style="color: var(--gold-primary);">Treasures</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+                <p class="text-lg font-serif" style="color: var(--charcoal); opacity: 0.8;">
+                    Simple steps to keep your pieces looking timeless
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg p-8 md:p-12 shadow-lg">
+                <div class="space-y-6">
+                    <!-- Tip 1 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1" style="color: var(--charcoal);">Store Separately</h4>
+                            <p class="font-serif" style="color: var(--charcoal); opacity: 0.7;">Keep each piece in its own soft pouch or compartment to prevent scratches.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 2 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1" style="color: var(--charcoal);">Clean Gently</h4>
+                            <p class="font-serif" style="color: var(--charcoal); opacity: 0.7;">Use a soft, dry cloth to wipe your jewellery. Avoid harsh chemicals or abrasive cleaners.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 3 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1" style="color: var(--charcoal);">Avoid Water & Chemicals</h4>
+                            <p class="font-serif" style="color: var(--charcoal); opacity: 0.7;">Remove jewellery before swimming, bathing, or applying perfumes and lotions.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 4 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1" style="color: var(--charcoal);">Handle with Care</h4>
+                            <p class="font-serif" style="color: var(--charcoal); opacity: 0.7;">Put on jewellery last when getting dressed and remove first when undressing.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 5 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1" style="color: var(--charcoal);">Regular Polishing</h4>
+                            <p class="font-serif" style="color: var(--charcoal); opacity: 0.7;">Bring your pieces back for professional polishing to restore their original shine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ SECTION -->
+    <section class="py-24 px-6 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl font-bold mb-4" style="color: var(--charcoal);">
+                    Frequently Asked <span style="color: var(--gold-primary);">Questions</span>
+                </h2>
+                <div class="decorative-line my-6"></div>
+            </div>
+            
+            <div class="space-y-0">
+                <!-- FAQ 1 -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="font-display text-lg">What does "lead-free" actually mean?</span>
+                        <svg class="w-6 h-6 accordion-icon transition-transform" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                            "Lead-free" means our products contain zero lead content. We use certified safe metals that are rigorously tested to ensure they meet international safety standards. This makes our jewellery and art pieces safe for everyone, including children and individuals with sensitive skin.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="font-display text-lg">Are your products safe for sensitive skin?</span>
+                        <svg class="w-6 h-6 accordion-icon transition-transform" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                            Absolutely! All our jewellery is hypoallergenic and crafted from lead-free metals, making them perfect for sensitive skin. Many of our customers with metal allergies have found our pieces to be comfortable for all-day wear.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="font-display text-lg">How should I care for my jewellery?</span>
+                        <svg class="w-6 h-6 accordion-icon transition-transform" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                            Store each piece separately in a soft pouch, clean with a dry cloth, and avoid exposure to water, perfumes, and chemicals. Remove jewellery before bathing or swimming. With proper care, your pieces will maintain their beauty for years.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="font-display text-lg">Do you offer customization?</span>
+                        <svg class="w-6 h-6 accordion-icon transition-transform" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                            Yes! We welcome custom orders for both jewellery and metal art pieces. Our artisans can work with you to create something truly unique. Please contact us to discuss your vision and requirements.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion(this)">
+                        <span class="font-display text-lg">What is your return policy?</span>
+                        <svg class="w-6 h-6 accordion-icon transition-transform" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="font-serif leading-relaxed" style="color: var(--charcoal); opacity: 0.8;">
+                            We offer a 7-day return policy on unused items in original condition. Custom and personalized pieces are non-returnable. If you receive a damaged or defective item, please contact us immediately for a replacement or refund.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="py-16 px-6" style="background: var(--charcoal); color: white;">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center">
+                <!-- Logo/Brand -->
+                <h3 class="font-display text-4xl font-bold mb-4" style="color: var(--gold-primary);">Timeless Metal™</h3>
+                
+                <div class="decorative-line my-8" style="background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);"></div>
+                
+                <!-- Tagline -->
+                <p class="font-serif text-xl mb-6" style="opacity: 0.9;">
+                    Where Purity Meets Timeless Elegance
+                </p>
+                
+                <!-- Trust Message -->
+                <p class="font-serif text-sm mb-8 max-w-2xl mx-auto" style="opacity: 0.7;">
+                    Handcrafted with love. Safe for you and your loved ones.<br/>
+                    100% lead-free. 100% beautiful. 100% timeless.
+                </p>
+                
+                <!-- Social/Contact Icons Placeholder -->
+                <div class="flex justify-center gap-6 mb-8">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-all hover:scale-110" style="background: rgba(212, 175, 55, 0.2);">
+                        <svg class="w-5 h-5" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </div>
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-all hover:scale-110" style="background: rgba(212, 175, 55, 0.2);">
+                        <svg class="w-5 h-5" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </div>
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-all hover:scale-110" style="background: rgba(212, 175, 55, 0.2);">
+                        <svg class="w-5 h-5" style="color: var(--gold-primary);" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21.593 7.203c.834-.834 1.407-1.917 1.407-3.203 0-2.485-2.018-4.5-4.5-4.5-1.286 0-2.369.573-3.203 1.407l-11.39 11.39c-.553.553-.88 1.291-.92 2.072l-.16 3.14c-.047.925.655 1.702 1.58 1.702.05 0 .099-.002.148-.007l3.14-.16c.781-.04 1.519-.367 2.072-.92l11.39-11.39c.001-.001.001-.001.002-.002zm-15.71 9.89l-.63-.63 9.39-9.39.63.63-9.39 9.39zm-2.66 3.566l.094-1.846 1.751 1.751-1.845.095zm8.9-13.65l-.63-.63 1.91-1.91c.404-.404.943-.626 1.515-.626 1.176 0 2.126.95 2.126 2.126 0 .572-.222 1.111-.626 1.515l-1.91 1.91-.63-.63 1.91-1.91c.136-.136.21-.316.21-.51 0-.398-.324-.721-.721-.721-.195 0-.375.075-.51.21l-1.91 1.91z"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="pt-8 border-t" style="border-color: rgba(212, 175, 55, 0.2);">
+                    <p class="text-sm" style="opacity: 0.6;">
+                        © 2026 Timeless Metal™. All rights reserved. | Crafted with ♥ in India
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize Swiper for Product Categories
+        const categorySwiper = new Swiper('.categorySwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 4,
+                    spaceBetween: 30,
+                },
+            },
+        });
+        
+        // Initialize Swiper for Reviews
+        const reviewSwiper = new Swiper('.reviewSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 2,
+                    spaceBetween: 40,
+                },
+            },
+        });
+        
+        // Accordion Toggle Function
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            const allContents = document.querySelectorAll('.accordion-content');
+            const allIcons = document.querySelectorAll('.accordion-icon');
+            
+            // Close all other accordions
+            allContents.forEach(item => {
+                if (item !== content) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            allIcons.forEach(item => {
+                if (item !== icon) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current accordion
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // CTA Button Actions
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                // Smooth scroll to collection or navigate
+                const categorySection = document.querySelector('.categorySwiper');
+                if (categorySection) {
+                    categorySection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            });
+        });
+        
+        // Parallax Effect on Hero Background
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.querySelector('section');
+            if (heroSection) {
+                const heroImg = heroSection.querySelector('img');
+                if (heroImg) {
+                    heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            }
+        });
+        
+        // Add fade-in on scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(section);
+        });
+        
+        // Reset first section to visible
+        document.querySelector('section').style.opacity = '1';
+        document.querySelector('section').style.transform = 'translateY(0)';
+    </script>
+</body>
+</html>
